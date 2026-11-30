@@ -20,7 +20,7 @@ git clone https://github.com/HenriGuedes68/Xurupizzas.java.git
 
 
 
-Após baixar os arquivos, abra o Apache NetBeans, selecione a opção File → Open Project, localize a pasta do projeto e abra-a. Em seguida, execute a aplicação pela IDE.
+Após baixar os arquivos, abra o Apache NetBeans, selecione a opção File, Open Project, localize a pasta do projeto e abra-a. Em seguida, execute a aplicação pela IDE.
 
 
 
