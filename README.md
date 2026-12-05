@@ -1,3 +1,5 @@
+Vídeo Explicativo sobre o projeto: https://youtu.be/YaLzoGYZIUw
+
 Xurupizzas
 
 
@@ -41,4 +43,3 @@ Henrique Lamb Guedes
 
 
 GitHub: https://github.com/HenriGuedes68
-
