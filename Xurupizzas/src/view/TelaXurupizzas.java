@@ -4,9 +4,11 @@
  */
 package view;
 
-import java.util.ArrayList;
 import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
+import Model.Mesa;
+import Model.Produto;
+
 /**
  *
  * @author Discentes
@@ -15,9 +17,7 @@ public class TelaXurupizzas extends javax.swing.JPanel {
 
     private int mesaSelecionada = -1;
 
-    private ArrayList<String>[] mesas = new ArrayList[8];
-
-    private double[] totais = new double[8];
+    private Mesa[] mesas = new Mesa[8];
 
     private DefaultListModel<String> modeloLista =
             new DefaultListModel<>();
@@ -27,7 +27,7 @@ public class TelaXurupizzas extends javax.swing.JPanel {
         initComponents();
 
         for (int i = 0; i < 8; i++) {
-            mesas[i] = new ArrayList<>();
+            mesas[i] = new Mesa(i + 1);
         }
 
         jListMesa1.setModel(modeloLista);
@@ -54,8 +54,8 @@ public class TelaXurupizzas extends javax.swing.JPanel {
         return;
     }
 
-    for (String item : mesas[mesaSelecionada]) {
-        modeloLista.addElement(item);
+    for (Produto p : mesas[mesaSelecionada].getProdutos()) {
+        modeloLista.addElement(p.toString());
     }
 }
     private void selecionarMesa(int numeroMesa) {
@@ -66,7 +66,7 @@ public class TelaXurupizzas extends javax.swing.JPanel {
 
     jTextField1.setText(
             String.format("R$ %.2f",
-            totais[mesaSelecionada])
+            mesas[mesaSelecionada].calcularTotal())
     );
 }
 
@@ -209,7 +209,7 @@ public class TelaXurupizzas extends javax.swing.JPanel {
                     .addComponent(jScrollPane1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton1)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(1, 1, 1)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -290,10 +290,11 @@ selecionarMesa(7);        // TODO add your handling code here:
             break;
     }
 
-    mesas[mesaSelecionada]
-            .add(produto + " - R$ " + valor);
+    Produto novoProduto =
+            new Produto(produto, valor);
 
-    totais[mesaSelecionada] += valor;
+    mesas[mesaSelecionada]
+            .adicionarProduto(novoProduto);
 
     atualizarLista();
         // TODO add your handling code here:
@@ -313,7 +314,7 @@ selecionarMesa(7);        // TODO add your handling code here:
     jTextField1.setText(
             String.format(
                     "R$ %.2f",
-                    totais[mesaSelecionada]
+                    mesas[mesaSelecionada].calcularTotal()
             )
     );        // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed

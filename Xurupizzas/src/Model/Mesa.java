@@ -14,32 +14,33 @@ import java.util.ArrayList;
 public class Mesa {
 
     private int numero;
-    private ArrayList<String> itens = new ArrayList<>();
-    private double total;
+    private ArrayList<Produto> produtos;
 
     public Mesa(int numero) {
         this.numero = numero;
+        produtos = new ArrayList<>();
     }
 
-    public void adicionarItem(String item, double valor) {
-        itens.add(item + " - R$ " + valor);
-        total += valor;
+    public void adicionarProduto(Produto produto) {
+        produtos.add(produto);
     }
 
-    public ArrayList<String> getItens() {
-        return itens;
+    public ArrayList<Produto> getProdutos() {
+        return produtos;
     }
 
-    public double getTotal() {
+    public double calcularTotal() {
+
+        double total = 0;
+
+        for (Produto p : produtos) {
+            total += p.getPreco();
+        }
+
         return total;
     }
 
     public int getNumero() {
         return numero;
-    }
-
-    public void limparMesa() {
-        itens.clear();
-        total = 0;
     }
 }
